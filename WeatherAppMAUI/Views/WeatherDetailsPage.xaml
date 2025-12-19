@@ -1,0 +1,68 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="WeatherAppMAUI.Views.WeatherDetailsPage"
+             x:Name="PageRoot"
+             Title="Weather Details"
+             Shell.NavBarIsVisible="False"
+             Style="{StaticResource AppPageStyle}">
+    <Grid RowDefinitions="Auto,Auto,Auto,*,Auto" RowSpacing="16" Padding="16">
+        <Grid Grid.Row="0">
+            <StackLayout Orientation="Vertical" Spacing="4" HorizontalOptions="Center" VerticalOptions="Center">
+                <Label Text="{Binding CityName}" FontSize="36" HorizontalOptions="Center" TextColor="{StaticResource Gray8080}" />
+                <Label Text="{Binding WeatherDescription}" HorizontalOptions="Center" TextColor="{StaticResource Gray8080}" />
+            </StackLayout>
+            <Button Text="←"
+                    Style="{StaticResource BackIconButton}"
+                    FontSize="48"
+                    Clicked="OnBackClicked" />
+            <Button Text="Weekly"
+                    BackgroundColor="{StaticResource AppAccentPurple}"
+                    TextColor="{StaticResource White}"
+                    CornerRadius="22"
+                    Padding="16,8"
+                    HeightRequest="36"
+                    HorizontalOptions="End"
+                    VerticalOptions="Center"
+                    Clicked="OnWeeklyClicked" />
+        </Grid>
+
+        <Grid Grid.Row="1" ColumnDefinitions="*,Auto,*">
+            <Image Grid.Column="1" Source="{Binding WeatherIcon}" VerticalOptions="Center" HorizontalOptions="Center" HeightRequest="300" WidthRequest="300" />
+        </Grid>
+
+        <Grid Grid.Row="2" RowDefinitions="Auto,Auto" ColumnDefinitions="0.33*,0.33*,0.33*" Padding="0,8" Margin="0,8,0,0">
+            <Image Grid.Row="0" Grid.Column="0" Source="humidity.png" HeightRequest="25" HorizontalOptions="Center" />
+            <Label Grid.Row="1" Grid.Column="0" Text="{Binding HumidityText}" HorizontalOptions="Center" FontSize="14" TextColor="{StaticResource Gray8080}" />
+            <Label Grid.Row="0" Grid.Column="1" Grid.RowSpan="2" Text="{Binding TemperatureText, StringFormat='{}{0}°C'}" FontSize="40" FontAttributes="Bold" HorizontalOptions="Center" TextColor="{StaticResource Gray600}" />
+            <Image Grid.Row="0" Grid.Column="2" Source="wind1.png" HeightRequest="25" HorizontalOptions="Center" />
+            <Label Grid.Row="1" Grid.Column="2" Text="{Binding WindText}" HorizontalOptions="Center" FontSize="14" TextColor="{StaticResource Gray8080}" />
+        </Grid>
+
+        <Grid Grid.Row="3">
+            <CollectionView ItemsSource="{Binding ForecastItems}" Margin="0,16,0,0">
+                <CollectionView.ItemsLayout>
+                    <LinearItemsLayout Orientation="Horizontal" ItemSpacing="6" />
+                </CollectionView.ItemsLayout>
+                <CollectionView.ItemTemplate>
+                    <DataTemplate>
+                        <Border Style="{StaticResource CardBorderStyle}" Margin="0" VerticalOptions="Start" HeightRequest="140" WidthRequest="100">
+                            <VerticalStackLayout Spacing="6" HorizontalOptions="Center" VerticalOptions="Center">
+                                <Image HeightRequest="44" WidthRequest="44" Source="{Binding Icon}" HorizontalOptions="Center" />
+                                <Label FontSize="18" FontAttributes="Bold" TextColor="{StaticResource Gray3030}" Text="{Binding TemperatureC, StringFormat='{}{0}°C'}" HorizontalOptions="Center" />
+                                <Label FontSize="14" TextColor="{StaticResource Gray5050}" Text="{Binding Timestamp, StringFormat='{}{0:htt}'}" HorizontalOptions="Center" />
+                            </VerticalStackLayout>
+                        </Border>
+                    </DataTemplate>
+                </CollectionView.ItemTemplate>
+            </CollectionView>
+        </Grid>
+
+        <Button Grid.Row="4"
+                Text="{Binding FavoriteButtonText}"
+                BackgroundColor="{StaticResource AppAccentPurple}"
+                TextColor="{StaticResource White}"
+                CornerRadius="22"
+                Command="{Binding ToggleFavoriteCommand}"/>
+    </Grid>
+</ContentPage>
